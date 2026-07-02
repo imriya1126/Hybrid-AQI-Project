@@ -1,0 +1,83 @@
+/* Background */
+body{
+    background: #EAF8EA;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Navbar */
+.navbar{
+    background: linear-gradient(90deg,#2E7D32,#43A047)!important;
+}
+
+/* Cards */
+.card{
+    border:none;
+    border-radius:15px;
+    background:#ffffff;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* Dashboard Cards */
+.card h6{
+    color:#2E7D32;
+    font-weight:bold;
+}
+
+.card h3{
+    color:#1B5E20;
+    font-weight:bold;
+}
+
+/* Form Labels */
+label{
+    font-weight:bold;
+    color:#2E7D32;
+}
+
+/* Input Boxes */
+.form-control{
+    border-radius:10px;
+    border:1px solid #A5D6A7;
+}
+
+.form-control:focus{
+    border-color:#43A047;
+    box-shadow:0 0 8px rgba(76,175,80,0.3);
+}
+
+/* Buttons */
+.btn-success{
+    background:#2E7D32;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#1B5E20;
+}
+
+.btn-primary{
+    background:#43A047;
+    border:none;
+}
+
+.btn-primary:hover{
+    background:#2E7D32;
+}
+
+/* Table */
+.table thead{
+    background:#66BB6A;
+    color:white;
+}
+
+/* Footer */
+footer{
+    margin-top:50px;
+    background:#1B5E20 !important;
+    color:white;
+}
