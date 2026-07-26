@@ -33,11 +33,10 @@
             <h4 class="text-center mb-4">📈 AQI Trend Graph</h4>
 
             <div class="text-center mb-5">
-            <img src="{{ url_for('static', filename='graphs/aqi_graph.png') }}"
-                class="img-fluid rounded shadow"
-                alt="AQI Trend Graph"
-                style="max-width:900px; height:auto; display:block; margin:auto;"
-                onerror="this.style.display='none';">
+                <img src="{{ url_for('static', filename='graphs/aqi_graph.png') }}?v={{ data|length }}"
+                     class="img-fluid rounded shadow"
+                     alt="AQI Trend Graph"
+                     style="max-width:900px; display:block; margin:auto;">
             </div>
 
             <!-- History Table -->
@@ -53,18 +52,14 @@
                 </thead>
 
                 <tbody>
-
                 {% for row in data %}
-
                     <tr>
                         <td>{{ row[0] }}</td>
                         <td>{{ row[9] }}</td>
                         <td>{{ row[10] }}</td>
                         <td>{{ row[11] }}</td>
                     </tr>
-
                 {% endfor %}
-
                 </tbody>
 
             </table>

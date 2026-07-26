@@ -202,6 +202,9 @@ def predict():
 @app.route('/history')
 def history():
 
+    # Always generate latest graph
+    generate_graph()
+
     conn = sqlite3.connect("database/aqi.db")
     c = conn.cursor()
 
