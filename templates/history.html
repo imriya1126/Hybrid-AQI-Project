@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,74 +12,96 @@
 
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-success">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/">
-            🌿 Hybrid AQI Prediction System
-        </a>
-    </div>
-</nav>
-
-<div class="container mt-5">
-
-    <div class="card shadow-lg">
-
-        <div class="card-header bg-success text-white">
-            <h3 class="text-center">AQI Prediction History</h3>
+    <nav class="navbar navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                🌿 Hybrid AQI Prediction System
+            </a>
         </div>
+    </nav>
 
-        <div class="card-body">
+    <div class="container mt-5">
 
-            <!-- AQI Trend Graph -->
-            <h4 class="text-center mb-4">📈 AQI Trend Graph</h4>
+        <div class="card shadow-lg">
 
-            <div class="text-center mb-5">
-                <img src="{{ url_for('static', filename='graphs/aqi_graph.png') }}?v={{ data|length }}"
-                     class="img-fluid rounded shadow"
-                     alt="AQI Trend Graph"
-                     style="max-width:900px; display:block; margin:auto;">
+            <div class="card-header bg-success text-white">
+                <h2 class="text-center">AQI Prediction History</h2>
             </div>
 
-            <!-- History Table -->
-            <table class="table table-bordered table-hover text-center">
+            <div class="card-body">
 
-                <thead class="table-success">
-                    <tr>
-                        <th>ID</th>
-                        <th>AQI</th>
-                        <th>Category</th>
-                        <th>Date & Time</th>
-                    </tr>
-                </thead>
+                <!-- Graph -->
+                <h4 class="text-center mb-4">
+                    📈 AQI Trend Graph
+                </h4>
 
-                <tbody>
-                {% for row in data %}
-                    <tr>
-                        <td>{{ row[0] }}</td>
-                        <td>{{ row[9] }}</td>
-                        <td>{{ row[10] }}</td>
-                        <td>{{ row[11] }}</td>
-                    </tr>
-                {% endfor %}
-                </tbody>
+                <div class="text-center mb-5">
+                    <img src="{{ url_for('graph') }}?v={{ data|length }}"
+                         class="img-fluid rounded shadow"
+                         alt="AQI Trend Graph"
+                         style="max-width:900px;width:100%;display:block;margin:auto;">
+                </div>
 
-            </table>
+                <!-- History Table -->
 
-            <div class="text-center mt-4">
-                <a href="/" class="btn btn-success btn-lg">
-                    ← Back to Home
-                </a>
+                <table class="table table-bordered table-hover table-striped text-center">
+
+                    <thead class="table-success">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>AQI</th>
+                            <th>Category</th>
+                            <th>Date & Time</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% if data %}
+
+                            {% for row in data %}
+
+                            <tr>
+                                <td>{{ row[0] }}</td>
+                                <td>{{ row[9] }}</td>
+                                <td>{{ row[10] }}</td>
+                                <td>{{ row[11] }}</td>
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="4">
+                                    No prediction history available.
+                                </td>
+                            </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+                <div class="text-center mt-4">
+                    <a href="/" class="btn btn-success btn-lg">
+                        ← Back to Home
+                    </a>
+                </div>
+
             </div>
 
         </div>
 
     </div>
 
-</div>
-
-<footer class="bg-dark text-white text-center p-3 mt-5">
-    © 2026 Hybrid AQI Prediction System | Built using Flask + Machine Learning
-</footer>
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        © 2026 Hybrid AQI Prediction System | Built using Flask + Machine Learning
+    </footer>
 
 </body>
+
 </html>
